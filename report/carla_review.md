@@ -1,6 +1,6 @@
 # Report review lô ảnh CARLA
 
-Kịch bản của lô: xem [SCENARIO.md](../SCENARIO.md). Mỗi ảnh điền 3 dòng; ảnh thứ hai vẽ [nhãn mô phỏng](../labels_carla/README.md). Cuối file viết tổng kết cho cả lô.
+Đối chiếu 30 ảnh với kịch bản S-01. Mỗi mục có ảnh RGB và overlay box, mask, lớp và visibility để so sánh trực tiếp. Xem [kịch bản](../SCENARIO.md) và [định dạng nhãn CARLA](../labels_carla/README.md).
 
 
 ## 01. 0043cbf5.png
@@ -9,9 +9,9 @@ Kịch bản của lô: xem [SCENARIO.md](../SCENARIO.md). Mỗi ảnh điền 3
 
 ![nhãn 0043cbf5.png](../labels_carla/overlay/0043cbf5.png)
 
-- Hiện trạng: Bus ngang gần kín khung, một người băng trước xe; ánh sáng đêm vừa, đường khá khô. Khác S-01, người và bus đều hiện rõ nhưng mặt đường khô nên thiếu yếu tố mưa.
-- Nhận xét nhãn: Nhãn hiện có: bus 1, person 1; có 14 instance visibility 0/không có box cần phân biệt vật bị che với bỏ sót khi xem ảnh gốc. Visibility là tỷ lệ nhìn thấy, không phải confidence.
-- Cần cải thiện kịch bản: Tạo mưa vừa/nặng có hạt trên kính và vũng phản chiếu; dịch người ra khỏi thân bus để thấy rõ bước băng.
+- Hiện trạng: Xe buýt chắn ngang hai vạch vàng, người lộ toàn thân cạnh hông phải xe. Trời tối và mặt đường có vùng sáng yếu dưới đèn, khó thấy dấu hiệu mưa S-01.
+- Nhận xét nhãn: Box và mask instance khớp biên pixel đã xuất. Visibility: bus 98.6%, person 100.0%. Mask người phủ thân và chân, tách khỏi hông bus. Giữ cả hai khi đánh giá ca người xuất hiện rõ giữa khung.
+- Cần cải thiện kịch bản: Giữ bus ngang 90°, chụp thêm khi người còn sau xe và khi lộ nửa thân. Tăng mưa lên 60.
 
 ## 02. 097fbf54.png
 
@@ -19,9 +19,9 @@ Kịch bản của lô: xem [SCENARIO.md](../SCENARIO.md). Mỗi ảnh điền 3
 
 ![nhãn 097fbf54.png](../labels_carla/overlay/097fbf54.png)
 
-- Hiện trạng: Bus nằm ngang, người ở mép trước bên phải; mưa và phản chiếu không rõ. So với S-01, vị trí người lệch về mép phải; chưa thấy mưa hay vệt nước đủ rõ.
-- Nhận xét nhãn: Nhãn hiện có: bus 1, person 1; có 39 instance visibility 0/không có box cần phân biệt vật bị che với bỏ sót khi xem ảnh gốc. Visibility là tỷ lệ nhìn thấy, không phải confidence.
-- Cần cải thiện kịch bản: Đưa người vào vạch sang đường thay vì sát mép; thêm mưa và phản chiếu liên tục trên nhựa đường.
+- Hiện trạng: Bus chắn làn dọc tường gạch, tán cây lấn góc trái bus. Người sát đầu xe, ánh đèn có phản sáng nhẹ, mưa S-01 khó thấy.
+- Nhận xét nhãn: Box và mask instance khớp biên pixel đã xuất. Visibility: bus 93.8%, person 100.0%. Mask bus chừa vùng tán cây ở góc trên trái. Giữ người cạnh đầu xe, có thể nhận ra chân và thân dù nền sau tối.
+- Cần cải thiện kịch bản: Giữ đường cạnh tường, đặt bus xa lề thêm 0,5 m và lấy 3 thời điểm người bước ra cạnh đầu xe.
 
 ## 03. 1351ff43.png
 
@@ -29,9 +29,9 @@ Kịch bản của lô: xem [SCENARIO.md](../SCENARIO.md). Mỗi ảnh điền 3
 
 ![nhãn 1351ff43.png](../labels_carla/overlay/1351ff43.png)
 
-- Hiện trạng: Bus giữa đường có vạch, một người gần trung tâm; bố cục sáng, thời tiết khô. So với S-01, người đứng gần trung tâm hơn và vạch đường rõ; cảnh vẫn khô.
-- Nhận xét nhãn: Nhãn hiện có: bus 1, person 1; có 5 instance visibility 0/không có box cần phân biệt vật bị che với bỏ sót khi xem ảnh gốc. Visibility là tỷ lệ nhìn thấy, không phải confidence.
-- Cần cải thiện kịch bản: Cho người chuyển động ngang qua vạch trước đầu bus, thêm giọt mưa và ánh đèn xe phản chiếu.
+- Hiện trạng: Bus nằm ngang qua hai vạch vàng, một người lộ rõ giữa đường. Nền đèn đường sáng đều, ít dấu hiệu mưa S-01.
+- Nhận xét nhãn: Box và mask instance khớp biên pixel đã xuất. Visibility: bus 98.7%, person 99.9%. Box người hẹp theo dáng đứng ở vạch vàng. Giữ bus và người vì hai silhouette tách được.
+- Cần cải thiện kịch bản: Thử góc bus 75° và 90°, chụp cùng vị trí người với mưa 42 và 70 để so sánh.
 
 ## 04. 1ec8b76a.png
 
@@ -39,9 +39,9 @@ Kịch bản của lô: xem [SCENARIO.md](../SCENARIO.md). Mỗi ảnh điền 3
 
 ![nhãn 1ec8b76a.png](../labels_carla/overlay/1ec8b76a.png)
 
-- Hiện trạng: Bus bị cây/cột che một phần; người sát đầu xe, có car bên phải. So với S-01, cây/cột che bus và có thêm ô tô; cần làm rõ che khuất trong mưa đêm.
-- Nhận xét nhãn: Nhãn hiện có: bus 1, car 1, person 1; có 34 instance visibility 0/không có box cần phân biệt vật bị che với bỏ sót khi xem ảnh gốc. Visibility là tỷ lệ nhìn thấy, không phải confidence.
-- Cần cải thiện kịch bản: Giữ cây/cột che một phần bus nhưng cho người ló ra từ vùng khuất; tăng mưa để kiểm tra nhận diện.
+- Hiện trạng: Thân cây che mép trái bus, người nằm bên trái và ô tô đỏ ở xa bên phải. Ánh sáng đèn tường giống cảnh tối, mưa S-01 chưa rõ.
+- Nhận xét nhãn: Box và mask instance khớp biên pixel đã xuất. Visibility: bus 92.6%, person 100.0%, car 100.0%. Giữ bus bị thân cây che và ô tô đỏ bên phải. Vùng mặt đường sáng quanh ô tô thuộc nền.
+- Cần cải thiện kịch bản: Dịch camera sang phải 0,5 m ở biến thể thứ hai để đổi mức che bus. Cho ô tô chạy chậm ở làn đối diện.
 
 ## 05. 2b359456.png
 
@@ -49,9 +49,9 @@ Kịch bản của lô: xem [SCENARIO.md](../SCENARIO.md). Mỗi ảnh điền 3
 
 ![nhãn 2b359456.png](../labels_carla/overlay/2b359456.png)
 
-- Hiện trạng: Bus lớn, người cạnh trước xe; xe tối gần vạch qua đường, đường ít ướt. So với S-01, bus và người vẫn gần nhau nhưng xe tối phụ có visibility rất thấp.
-- Nhận xét nhãn: Nhãn hiện có: bus 1, car 1, person 1; có 9 instance visibility 0/không có box cần phân biệt vật bị che với bỏ sót khi xem ảnh gốc. Visibility là tỷ lệ nhìn thấy, không phải confidence.
-- Cần cải thiện kịch bản: Làm xe tối phụ nhìn rõ hơn và đặt người trên vạch; dùng mưa đêm thay mặt đường gần khô.
+- Hiện trạng: Bus lớn gần đầu camera, người lộ rõ ở gần giữa, một dải xe phụ chỉ nhìn thấy dưới gầm. Đèn đường tạo vệt sáng cục bộ, mưa S-01 khó nhận ra.
+- Nhận xét nhãn: Box và mask instance khớp biên pixel đã xuất. Visibility: bus 98.7%, person 99.9%, car 1.2%. Mask xe phụ chỉ còn dải rất mỏng dưới gầm bus. Lọc ô tô đó khỏi tập đánh giá chính, giữ bus và người.
+- Cần cải thiện kịch bản: Tăng khoảng cách bus từ khoảng 10–12 lên 16 m để xe phụ có khoảng tách. Tăng độ ướt mặt đường lên 80.
 
 ## 06. 316d1bd3.png
 
@@ -59,9 +59,9 @@ Kịch bản của lô: xem [SCENARIO.md](../SCENARIO.md). Mỗi ảnh điền 3
 
 ![nhãn 316d1bd3.png](../labels_carla/overlay/316d1bd3.png)
 
-- Hiện trạng: Bus ngang phố, người ở giữa; đèn đều, không thấy mưa rõ. So với S-01, bố cục ngang tương tự, song ánh sáng phẳng và không có dấu hiệu mưa.
-- Nhận xét nhãn: Nhãn hiện có: bus 1, person 1; có 10 instance visibility 0/không có box cần phân biệt vật bị che với bỏ sót khi xem ảnh gốc. Visibility là tỷ lệ nhìn thấy, không phải confidence.
-- Cần cải thiện kịch bản: Thêm mưa nhìn thấy trên kính, đổi hướng bus và đặt người ở nhiều khoảng cách để giảm khung lặp.
+- Hiện trạng: Bus chắn đường trước dãy nhà với đèn đều. Một người đi ngang gần bên phải thân bus, mặt đường ít phản sáng so với S-01.
+- Nhận xét nhãn: Box và mask instance khớp biên pixel đã xuất. Visibility: bus 98.5%, person 100.0%. Hộp người theo dáng bước và mask tách rõ khỏi thân xe. Giữ cả hai trong cảnh gần tường sáng.
+- Cần cải thiện kịch bản: Đưa điểm bắt đầu của người ra sau đầu bus, lấy frame trước và sau lúc bước ra. Thử mưa 60.
 
 ## 07. 3c3a5540.png
 
@@ -69,9 +69,9 @@ Kịch bản của lô: xem [SCENARIO.md](../SCENARIO.md). Mỗi ảnh điền 3
 
 ![nhãn 3c3a5540.png](../labels_carla/overlay/3c3a5540.png)
 
-- Hiện trạng: Bus gần giao lộ, người thấp gần bánh trước, có xe nền và xe gần mép. So với S-01, giao lộ và nhiều xe nền làm cảnh phức tạp hơn; người vẫn sát bus.
-- Nhận xét nhãn: Nhãn hiện có: bus 1, car 2, person 1; có 10 instance visibility 0/không có box cần phân biệt vật bị che với bỏ sót khi xem ảnh gốc. Visibility là tỷ lệ nhìn thấy, không phải confidence.
-- Cần cải thiện kịch bản: Giữ giao lộ nhiều xe nhưng tách người khỏi bánh bus; bổ sung phản chiếu và xe nền ở khoảng cách khác.
+- Hiện trạng: Phía trái giao lộ có xe xanh gần lề, bus chắn ngang và người đứng gần trung tâm. Xe phụ gần gầm khó thấy, mưa S-01 chưa rõ.
+- Nhận xét nhãn: Box và mask instance khớp biên pixel đã xuất. Visibility: bus 98.6%, person 100.0%, car 18.3%, car 93.5%. Giữ xe xanh ở mép trái và đánh dấu cắt mép nếu xuất sang CVAT. Xe thứ hai chỉ ló dưới gầm, nên lọc khỏi tập chính.
+- Cần cải thiện kịch bản: Giữ xe bên trái làm nguồn che khuất, đặt thêm một xe chờ ở góc đối diện cách bus 5 m. Dùng mức mưa 60.
 
 ## 08. 40394169.png
 
@@ -79,9 +79,9 @@ Kịch bản của lô: xem [SCENARIO.md](../SCENARIO.md). Mỗi ảnh điền 3
 
 ![nhãn 40394169.png](../labels_carla/overlay/40394169.png)
 
-- Hiện trạng: Bus trên nền nhà sáng, người gần đầu xe; tương phản đêm rõ, mưa không rõ. So với S-01, nền nhà sáng tạo tương phản mạnh, còn mưa và phản chiếu nước vắng mặt.
-- Nhận xét nhãn: Nhãn hiện có: bus 1, car 1, person 1; có 18 instance visibility 0/không có box cần phân biệt vật bị che với bỏ sót khi xem ảnh gốc. Visibility là tỷ lệ nhìn thấy, không phải confidence.
-- Cần cải thiện kịch bản: Giảm cháy sáng nền nhà, thêm vệt nước dưới đèn và đặt người giữa vạch sang đường.
+- Hiện trạng: Bus và người ở khu có mái, tường phải rất sáng và mặt đường có phản quang. Tán cảnh có mái làm khó quan sát mưa trực tiếp của S-01.
+- Nhận xét nhãn: Box và mask instance khớp biên pixel đã xuất. Visibility: bus 98.6%, car 3.1%, person 100.0%. Vệt xe nhỏ sát gầm tối khó nhận dạng. Giữ bus và người, lọc xe phụ visibility thấp khỏi tập đánh giá chính.
+- Cần cải thiện kịch bản: Chụp thêm lúc xe ra ngoài mái che, giữ cùng góc để so vệt nước và tương phản vùng dưới đèn.
 
 ## 09. 4cdef839.png
 
@@ -89,9 +89,9 @@ Kịch bản của lô: xem [SCENARIO.md](../SCENARIO.md). Mỗi ảnh điền 3
 
 ![nhãn 4cdef839.png](../labels_carla/overlay/4cdef839.png)
 
-- Hiện trạng: Bus trên đường cong, người nhỏ trước xe; nền nhà sáng, đường khô. So với S-01, đường cong thay cho khung ngang; người nhỏ nên khó quan sát hơn.
-- Nhận xét nhãn: Nhãn hiện có: bus 1, person 1; có 6 instance visibility 0/không có box cần phân biệt vật bị che với bỏ sót khi xem ảnh gốc. Visibility là tỷ lệ nhìn thấy, không phải confidence.
-- Cần cải thiện kịch bản: Tăng kích thước người trong ảnh hoặc đưa gần camera; thêm mặt đường ướt để dễ đánh giá.
+- Hiện trạng: Bus chắn phố cạnh tòa nhà trắng, người gần nửa phải thân xe. Vùng tường sáng rõ, chưa quan sát được mưa S-01.
+- Nhận xét nhãn: Box và mask instance khớp biên pixel đã xuất. Visibility: bus 98.8%, person 100.0%. Người ngay trước phần đầu bus, mask tách khỏi mặt đường và nền nhà. Giữ hai nhãn.
+- Cần cải thiện kịch bản: Thử hai vị trí camera cách bus 12 và 18 m, tăng mặt đường ướt để theo dõi tương phản trước tòa nhà sáng.
 
 ## 10. 506e3c94.png
 
@@ -99,9 +99,9 @@ Kịch bản của lô: xem [SCENARIO.md](../SCENARIO.md). Mỗi ảnh điền 3
 
 ![nhãn 506e3c94.png](../labels_carla/overlay/506e3c94.png)
 
-- Hiện trạng: Bus che hậu cảnh, người gần bánh trước; xe tối phía sau, mưa không rõ. So với S-01, bus che hậu cảnh nhiều hơn; xe phụ tối và thời tiết vẫn khô.
-- Nhận xét nhãn: Nhãn hiện có: bus 1, person 1; có 3 instance visibility 0/không có box cần phân biệt vật bị che với bỏ sót khi xem ảnh gốc. Visibility là tỷ lệ nhìn thấy, không phải confidence.
-- Cần cải thiện kịch bản: Tách xe tối khỏi bus bằng khoảng hở, đồng thời thêm mưa và người bước ra từ sau đầu xe.
+- Hiện trạng: Bus nằm qua đoạn cong, người cạnh bánh sau và nền cây tối. Đường ít phản sáng, dấu hiệu mưa S-01 yếu.
+- Nhận xét nhãn: Box và mask instance khớp biên pixel đã xuất. Visibility: bus 98.0%, person 100.0%. Mask người bám phần thân trước bánh sau bus. Chỉ có bus và người với box nhìn thấy, cần xem lại ở kích thước gốc nếu muốn xác nhận vật thể phụ trong vùng tối.
+- Cần cải thiện kịch bản: Giữ đoạn cong, quay bus chếch 65° so với trục đường và thu người vừa ló ở đoạn cong.
 
 ## 11. 5b7d2bfe.png
 
@@ -109,9 +109,9 @@ Kịch bản của lô: xem [SCENARIO.md](../SCENARIO.md). Mỗi ảnh điền 3
 
 ![nhãn 5b7d2bfe.png](../labels_carla/overlay/5b7d2bfe.png)
 
-- Hiện trạng: Bus lớn, người trước xe; cảnh đêm có cây và đèn, mặt đường khô. So với S-01, cây và đèn nền thay đổi bối cảnh nhưng quan hệ người–bus còn giống.
-- Nhận xét nhãn: Nhãn hiện có: bus 1, person 1; có 1 instance visibility 0/không có box cần phân biệt vật bị che với bỏ sót khi xem ảnh gốc. Visibility là tỷ lệ nhìn thấy, không phải confidence.
-- Cần cải thiện kịch bản: Thêm mưa rõ trên kính và mặt đường; thay đổi góc camera thấp để thể hiện khoảng cách người–bus.
+- Hiện trạng: Bus ngang giữa đường cạnh vỉa hè cây, một người đứng ngoài vùng bus che. Mặt đường sáng loang nhẹ và mưa S-01 khó thấy.
+- Nhận xét nhãn: Box và mask instance khớp biên pixel đã xuất. Visibility: bus 98.9%, person 100.0%. Người gần vạch trắng có đường viền tách được khỏi hông bus. Giữ hai nhãn để đối chiếu với cảnh tối hơn.
+- Cần cải thiện kịch bản: Đổi góc mặt trời từ −8° xuống −12°, thử mưa 60 và lấy cùng bố cục để so khả năng nhìn người.
 
 ## 12. 6274601d.png
 
@@ -119,9 +119,9 @@ Kịch bản của lô: xem [SCENARIO.md](../SCENARIO.md). Mỗi ảnh điền 3
 
 ![nhãn 6274601d.png](../labels_carla/overlay/6274601d.png)
 
-- Hiện trạng: Bus gần, người qua đường trước thân xe; ánh phản quang nhẹ. So với S-01, người băng ngang thân xe rõ hơn; chỉ có phản quang nhẹ, chưa thành mưa.
-- Nhận xét nhãn: Nhãn hiện có: bus 1, person 1; có 34 instance visibility 0/không có box cần phân biệt vật bị che với bỏ sót khi xem ảnh gốc. Visibility là tỷ lệ nhìn thấy, không phải confidence.
-- Cần cải thiện kịch bản: Bổ sung vạch qua đường và chuyển động chân/tư thế bước; tăng mưa thay cho phản quang nhẹ.
+- Hiện trạng: Bus gần, người cạnh bánh sau trên vạch vàng, phía phải là khối nhà nhiều tầng. Mặt đường có phản sáng yếu, ít dấu hiệu mưa S-01.
+- Nhận xét nhãn: Box và mask instance khớp biên pixel đã xuất. Visibility: bus 97.8%, person 100.0%. Giữ bus và người cạnh bánh sau. Ánh đèn loang trên mặt đường không thuộc mask người.
+- Cần cải thiện kịch bản: Lấy thêm frame ở −0,5 s, 0 s và +0,5 s quanh lúc người bắt đầu bước qua vạch.
 
 ## 13. 659549ba.png
 
@@ -129,9 +129,9 @@ Kịch bản của lô: xem [SCENARIO.md](../SCENARIO.md). Mỗi ảnh điền 3
 
 ![nhãn 659549ba.png](../labels_carla/overlay/659549ba.png)
 
-- Hiện trạng: Bus tối, người gần giữa, car sát mép; nguồn sáng chói, mưa yếu. So với S-01, nguồn sáng chói và xe sát mép làm nhận diện khó hơn; mưa yếu.
-- Nhận xét nhãn: Nhãn hiện có: bus 1, car 2, person 1; có 24 instance visibility 0/không có box cần phân biệt vật bị che với bỏ sót khi xem ảnh gốc. Visibility là tỷ lệ nhìn thấy, không phải confidence.
-- Cần cải thiện kịch bản: Giảm vùng đèn cháy, giữ xe sát mép nhưng thấy đủ thân; làm mưa rõ mà không che người.
+- Hiện trạng: Điểm sáng mạnh trên tường phải, người trước thân bus và xe phụ ló phía trái. Mặt đường khá đều màu, mưa S-01 khó thấy.
+- Nhận xét nhãn: Box và mask instance khớp biên pixel đã xuất. Visibility: bus 98.9%, car 2.8%, person 100.0%, car 26.5%. Xe phụ chỉ lộ thành hai vùng cyan nhỏ phía sau bus. Lọc ca gần như mất hoàn toàn, giữ xe còn nhận ra được trong nhóm thử thách che khuất.
+- Cần cải thiện kịch bản: Thay hướng chiếu đèn sang mặt đường, thử hai mức cường độ để tránh vùng tường cháy sáng lấn át người.
 
 ## 14. 6b3f55f3.png
 
@@ -139,9 +139,9 @@ Kịch bản của lô: xem [SCENARIO.md](../SCENARIO.md). Mỗi ảnh điền 3
 
 ![nhãn 6b3f55f3.png](../labels_carla/overlay/6b3f55f3.png)
 
-- Hiện trạng: Bus và người giữa đường, car rõ bên phải; cảnh đêm sáng, đường khô. So với S-01, ô tô bên phải hiện rõ hơn, nhưng người chưa thể hiện rõ động tác băng đường.
-- Nhận xét nhãn: Nhãn hiện có: bus 1, car 1, person 1; có 30 instance visibility 0/không có box cần phân biệt vật bị che với bỏ sót khi xem ảnh gốc. Visibility là tỷ lệ nhìn thấy, không phải confidence.
-- Cần cải thiện kịch bản: Đặt người đang đi qua vạch trước bus, không đứng yên; bổ sung mặt đường ướt và đèn pha.
+- Hiện trạng: Ô tô đỏ phía phải tách khỏi bus, một người ở giữa làn trước thân xe. Ánh đèn trên tường rõ, mưa S-01 ít dấu hiệu.
+- Nhận xét nhãn: Box và mask instance khớp biên pixel đã xuất. Visibility: bus 98.7%, person 100.0%, car 96.8%. Ô tô đỏ tách khỏi mép đầu bus và vệt đèn trên tường. Giữ ba box.
+- Cần cải thiện kịch bản: Cho xe đỏ chạy tới ở 15 km/h, xuất frame khi xe còn tách và khi bắt đầu khuất sau bus.
 
 ## 15. 72f550e0.png
 
@@ -149,9 +149,9 @@ Kịch bản của lô: xem [SCENARIO.md](../SCENARIO.md). Mỗi ảnh điền 3
 
 ![nhãn 72f550e0.png](../labels_carla/overlay/72f550e0.png)
 
-- Hiện trạng: Bus ngang, người sát đầu xe; vạch đường rõ, thiếu dấu hiệu mưa. So với S-01, vạch qua đường dễ đọc hơn; thiếu nước đọng và phản chiếu mưa đêm.
-- Nhận xét nhãn: Nhãn hiện có: bus 1, person 1; có 41 instance visibility 0/không có box cần phân biệt vật bị che với bỏ sót khi xem ảnh gốc. Visibility là tỷ lệ nhìn thấy, không phải confidence.
-- Cần cải thiện kịch bản: Tận dụng vạch đường hiện có, thêm nước đọng và thay đổi vị trí bus để người không luôn sát đầu xe.
+- Hiện trạng: Bus ngang giữa tường bên phải và vỉa hè trái, người sát đầu bus. Đèn phản sáng ở giữa đường song khó thấy hạt mưa S-01.
+- Nhận xét nhãn: Box và mask instance khớp biên pixel đã xuất. Visibility: bus 98.1%, person 99.9%. Giữ người ở đầu phải xe. Silhouette vẫn tách khỏi bánh trước dù hai vùng box chồng nhau.
+- Cần cải thiện kịch bản: Đặt lộ trình người bắt đầu sau đầu xe và đi cắt qua vạch vàng. Đặt độ ướt 80 để tăng phản xạ dưới đèn.
 
 ## 16. 8a6f0943.png
 
@@ -159,9 +159,9 @@ Kịch bản của lô: xem [SCENARIO.md](../SCENARIO.md). Mỗi ảnh điền 3
 
 ![nhãn 8a6f0943.png](../labels_carla/overlay/8a6f0943.png)
 
-- Hiện trạng: Bus trong phố có cây; hai người gần xe, thêm một người mép phải. So với S-01, có nhiều người hơn và xe che khuất một phần; đây là biến thể đông người hữu ích.
-- Nhận xét nhãn: Nhãn hiện có: bus 1, person 2; có 4 instance visibility 0/không có box cần phân biệt vật bị che với bỏ sót khi xem ảnh gốc. Visibility là tỷ lệ nhìn thấy, không phải confidence.
-- Cần cải thiện kịch bản: Giữ ba người nhưng phân bố một người sau bus và hai người trên vạch; thêm mưa để thử che khuất.
+- Hiện trạng: Một người sát bánh trước bus, một người ở vỉa hè phải cạnh cây. Đèn rọi mặt đường nhưng khó thấy mưa S-01.
+- Nhận xét nhãn: Box và mask instance khớp biên pixel đã xuất. Visibility: bus 97.8%, person 99.9%, person 100.0%. Có hai người có mask riêng, một người cạnh bánh trước và một người trên vỉa hè phải. Giữ cả hai và sửa mô tả đếm người.
+- Cần cải thiện kịch bản: Giữ người chờ trên vỉa hè, thêm người thứ hai băng qua từ phía đối diện với chênh 1 giây.
 
 ## 17. 8ebd5b5d.png
 
@@ -169,9 +169,9 @@ Kịch bản của lô: xem [SCENARIO.md](../SCENARIO.md). Mỗi ảnh điền 3
 
 ![nhãn 8ebd5b5d.png](../labels_carla/overlay/8ebd5b5d.png)
 
-- Hiện trạng: Bus chiếm ảnh, người thấp trước xe; nền tối, mưa không rõ. So với S-01, bus chiếm khung và nền tối hơn, nhưng người không bị che nhiều.
-- Nhận xét nhãn: Nhãn hiện có: bus 1, person 1; có 1 instance visibility 0/không có box cần phân biệt vật bị che với bỏ sót khi xem ảnh gốc. Visibility là tỷ lệ nhìn thấy, không phải confidence.
-- Cần cải thiện kịch bản: Thu nhỏ bus trong khung để thấy bối cảnh, thêm người ló ra từ sau xe và phản chiếu mưa.
+- Hiện trạng: Bus lớn và người cạnh bánh sau, tường gạch và cây ở nền tối. Vệt đèn trên nền đường nhẹ, chưa thấy mưa S-01 rõ.
+- Nhận xét nhãn: Box và mask instance khớp biên pixel đã xuất. Visibility: bus 98.4%, person 100.0%. Mask người tách khỏi bánh sau dù các box chồng lên nhau. Giữ ca người thấy rõ với nền tối.
+- Cần cải thiện kịch bản: Thêm áo mưa tối cho người, thử chiếu đèn pha thấp để kiểm tra độ tương phản khi người vừa ló ra.
 
 ## 18. 96ed17c4.png
 
@@ -179,9 +179,9 @@ Kịch bản của lô: xem [SCENARIO.md](../SCENARIO.md). Mỗi ảnh điền 3
 
 ![nhãn 96ed17c4.png](../labels_carla/overlay/96ed17c4.png)
 
-- Hiện trạng: Bus ở giữa, người phía trước; phố đêm cân sáng, đường khá khô. So với S-01, ánh sáng cân bằng hơn và đường khô; cần biến thiên hướng chuyển động.
-- Nhận xét nhãn: Nhãn hiện có: bus 1, person 1; có 26 instance visibility 0/không có box cần phân biệt vật bị che với bỏ sót khi xem ảnh gốc. Visibility là tỷ lệ nhìn thấy, không phải confidence.
-- Cần cải thiện kịch bản: Tạo biến thể đường ướt, người ở mép khuất và bus đang tiến đến; tránh lặp bố cục đứng yên.
+- Hiện trạng: Bus nằm qua làn có mũi tên, người ngay trước thân bus giữa đường. Mặt đường phản quang cục bộ, mưa S-01 chưa rõ.
+- Nhận xét nhãn: Box và mask instance khớp biên pixel đã xuất. Visibility: bus 98.6%, person 100.0%. Mask người bám tư thế bước giữa làn. Giữ bus và người, bỏ vùng phản sáng dưới chân khỏi diện tích đối tượng.
+- Cần cải thiện kịch bản: Đảo hướng người đi từ phải sang trái và gắn camera pitch −5° như mốc, sau đó so với pitch −3°.
 
 ## 19. 9aa52ae6.png
 
@@ -189,9 +189,9 @@ Kịch bản của lô: xem [SCENARIO.md](../SCENARIO.md). Mỗi ảnh điền 3
 
 ![nhãn 9aa52ae6.png](../labels_carla/overlay/9aa52ae6.png)
 
-- Hiện trạng: Bus ngang, người gần giữa; nền cửa hàng/nhà phố, bố cục vẫn lặp. So với S-01, nền phố khác nhưng bố cục bus ngang và người phía trước vẫn lặp.
-- Nhận xét nhãn: Nhãn hiện có: bus 1, person 1; có 4 instance visibility 0/không có box cần phân biệt vật bị che với bỏ sót khi xem ảnh gốc. Visibility là tỷ lệ nhìn thấy, không phải confidence.
-- Cần cải thiện kịch bản: Đổi hướng bus sang chéo, thêm xe nền có khoảng cách rõ và đặt người đang qua vạch trong mưa.
+- Hiện trạng: Bus chắn giao lộ có đèn đỏ phía phải, người ở gần giữa thân bus. Đèn công trình chập tối rõ, thiếu dấu hiệu mưa S-01.
+- Nhận xét nhãn: Box và mask instance khớp biên pixel đã xuất. Visibility: bus 98.8%, person 100.0%. Mask bus và người tách nhau ngay cả khi người đi qua trước phần thân xe. Giữ hai nhãn.
+- Cần cải thiện kịch bản: Chụp một pha đèn đỏ với hai ô tô dừng và một pha đèn xanh có ô tô tiến chậm ở nền.
 
 ## 20. a126bc19.png
 
@@ -199,9 +199,9 @@ Kịch bản của lô: xem [SCENARIO.md](../SCENARIO.md). Mỗi ảnh điền 3
 
 ![nhãn a126bc19.png](../labels_carla/overlay/a126bc19.png)
 
-- Hiện trạng: Bus gần giữa, người nhỏ phía trước; đường vắng và khô. So với S-01, đường vắng và người nhỏ hơn; không tạo được tình huống mưa hoặc nguy cơ rõ.
-- Nhận xét nhãn: Nhãn hiện có: bus 1, person 1; có 14 instance visibility 0/không có box cần phân biệt vật bị che với bỏ sót khi xem ảnh gốc. Visibility là tỷ lệ nhìn thấy, không phải confidence.
-- Cần cải thiện kịch bản: Đưa thêm xe và người vào đường vắng, tăng kích thước người; thêm mưa đêm và phản chiếu.
+- Hiện trạng: Bus gần dưới dầm công trình, người sát bánh trước. Hai bên làn hầu như vắng và ánh đèn nhân tạo lấn dấu hiệu mưa S-01.
+- Nhận xét nhãn: Box và mask instance khớp biên pixel đã xuất. Visibility: bus 98.6%, person 100.0%. Người ngay gần bánh trước, đầu và chân nhìn được dưới đèn công trình. Giữ cả hai mask.
+- Cần cải thiện kịch bản: Đặt một ô tô chờ bên trái và chọn điểm bus vừa ra khỏi phần có mái để quan sát mặt đường ướt.
 
 ## 21. a3cc7d29.png
 
@@ -209,9 +209,9 @@ Kịch bản của lô: xem [SCENARIO.md](../SCENARIO.md). Mỗi ảnh điền 3
 
 ![nhãn a3cc7d29.png](../labels_carla/overlay/a3cc7d29.png)
 
-- Hiện trạng: Bus gần, người trước đầu xe; có car bị che một phần, nền phố đêm. So với S-01, xe phụ bị che một phần tạo thêm che khuất, nhưng cảnh vẫn khô.
-- Nhận xét nhãn: Nhãn hiện có: bus 1, car 2, person 1; có 1 instance visibility 0/không có box cần phân biệt vật bị che với bỏ sót khi xem ảnh gốc. Visibility là tỷ lệ nhìn thấy, không phải confidence.
-- Cần cải thiện kịch bản: Làm rõ phần xe bị che bằng góc chụp khác; đặt người băng trước bus trong mưa liên tục.
+- Hiện trạng: Xe tối ló khỏi đuôi bus ở bên trái, người đi qua trước bánh sau. Mặt đường sáng thành mảng nhưng mưa S-01 khó nhận ra.
+- Nhận xét nhãn: Box và mask instance khớp biên pixel đã xuất. Visibility: bus 98.5%, car 0.1%, person 100.0%, car 58.0%. Giữ ô tô ló ra bên trái bus trong nhóm che khuất. Lọc ô tô gần như không có pixel nhìn thấy.
+- Cần cải thiện kịch bản: Cho ô tô lệch ngang thêm 1 m ở cấu hình đối chứng, tạo hai mức lộ phần đầu xe.
 
 ## 22. aa16401a.png
 
@@ -219,9 +219,9 @@ Kịch bản của lô: xem [SCENARIO.md](../SCENARIO.md). Mỗi ảnh điền 3
 
 ![nhãn aa16401a.png](../labels_carla/overlay/aa16401a.png)
 
-- Hiện trạng: Vật tiền cảnh che trái, bus phía sau và người trước xe; tình huống che khuất mạnh. So với S-01, vật tiền cảnh che trái mạnh hơn; cần giữ người băng ngang và mưa nhìn thấy được.
-- Nhận xét nhãn: Nhãn hiện có: bus 1, person 1; có 19 instance visibility 0/không có box cần phân biệt vật bị che với bỏ sót khi xem ảnh gốc. Visibility là tỷ lệ nhìn thấy, không phải confidence.
-- Cần cải thiện kịch bản: Giảm vật tiền cảnh che quá nhiều, vẫn giữ che khuất một phần; thêm người trên vạch và mặt đường ướt.
+- Hiện trạng: Cột lớn che phần trái bus trong hầm, người sáng rõ gần phía phải. Bố cục có che khuất mạnh, mưa trực tiếp của S-01 khó quan sát dưới mái.
+- Nhận xét nhãn: Box và mask instance khớp biên pixel đã xuất. Visibility: bus 86.2%, person 100.0%. Mask bus dừng tại biên cột trái, box bao phần thân còn lộ. Giữ bus che một phần và người sáng rõ bên phải cột.
+- Cần cải thiện kịch bản: Cho người bước từ sau cột vào dải sáng. Xuất frame khoảng 2–4 ảnh/giây trong đoạn chuyển.
 
 ## 23. b5167bd2.png
 
@@ -229,9 +229,9 @@ Kịch bản của lô: xem [SCENARIO.md](../SCENARIO.md). Mỗi ảnh điền 3
 
 ![nhãn b5167bd2.png](../labels_carla/overlay/b5167bd2.png)
 
-- Hiện trạng: Bus ngang phố, người trước xe; nền kiến trúc đa dạng hơn, mưa không rõ. So với S-01, kiến trúc nền đa dạng hơn, còn quan hệ bus–người và thời tiết gần như cũ.
-- Nhận xét nhãn: Nhãn hiện có: bus 1, person 1; có 1 instance visibility 0/không có box cần phân biệt vật bị che với bỏ sót khi xem ảnh gốc. Visibility là tỷ lệ nhìn thấy, không phải confidence.
-- Cần cải thiện kịch bản: Đưa người ra khỏi thân bus, thêm xe nền và mưa; giữ kiến trúc đa dạng nhưng thay góc nhìn.
+- Hiện trạng: Bus chắn đường dưới dầm, người gần vạch vàng, nền phải có cửa công trình. Đèn khá đều và thiếu dấu hiệu mưa S-01 rõ.
+- Nhận xét nhãn: Box và mask instance khớp biên pixel đã xuất. Visibility: bus 98.4%, person 100.0%. Người bước qua vạch vàng, mask người tách khỏi hông bus. Giữ hai nhãn.
+- Cần cải thiện kịch bản: Chuyển vị trí lấy mẫu sang đường ngoài công trình, còn giữ bus và người ở cùng khoảng cách để so thời tiết.
 
 ## 24. ba18d40f.png
 
@@ -239,9 +239,9 @@ Kịch bản của lô: xem [SCENARIO.md](../SCENARIO.md). Mỗi ảnh điền 3
 
 ![nhãn ba18d40f.png](../labels_carla/overlay/ba18d40f.png)
 
-- Hiện trạng: Cột/tường che nhiều phần bus; người phía trước, nền tối. So với S-01, bus bị tường/cột che nặng nên khó định vị; người vẫn ở phía trước.
-- Nhận xét nhãn: Nhãn hiện có: bus 1, person 1; có 1 instance visibility 0/không có box cần phân biệt vật bị che với bỏ sót khi xem ảnh gốc. Visibility là tỷ lệ nhìn thấy, không phải confidence.
-- Cần cải thiện kịch bản: Giảm phần bus bị tường che để còn đủ hình dạng nhận diện; thêm mưa và người bước qua vùng sáng.
+- Hiện trạng: Cột giữa chia đôi phần bus nhìn thấy, người đi ngang vùng rất tối trước cột. Đèn hầm tạo chênh sáng mạnh, mưa S-01 khó đánh giá.
+- Nhận xét nhãn: Box và mask instance khớp biên pixel đã xuất. Visibility: bus 66.0%, person 100.0%. Box bus trải qua cột vì hai phần thân cùng nhìn thấy. Mask chừa phần cột. Giữ ca khó riêng và giữ người nếu đánh giá vùng thiếu sáng.
+- Cần cải thiện kịch bản: Dịch người 0,75 m sang phải ở biến thể đối chứng, thu ca lộ dần khi đi từ bóng cột ra vùng sáng.
 
 ## 25. cac46a37.png
 
@@ -249,9 +249,9 @@ Kịch bản của lô: xem [SCENARIO.md](../SCENARIO.md). Mỗi ảnh điền 3
 
 ![nhãn cac46a37.png](../labels_carla/overlay/cac46a37.png)
 
-- Hiện trạng: Bus qua vạch, người gần giữa; có xe bị cắt/che ở mép, đêm khô. So với S-01, xe cắt mép tạo thêm vật thể phụ; người và bus vẫn nổi bật trên đường khô.
-- Nhận xét nhãn: Nhãn hiện có: bus 1, car 2, person 1; có 13 instance visibility 0/không có box cần phân biệt vật bị che với bỏ sót khi xem ảnh gốc. Visibility là tỷ lệ nhìn thấy, không phải confidence.
-- Cần cải thiện kịch bản: Không để xe phụ bị cắt quá nhiều; thêm dấu hiệu mưa và đổi vị trí người khỏi chính giữa khung.
+- Hiện trạng: Người đi trên vạch zebra trước bus, một ô tô ló bên phải. Khung ngoài trời tối, có ít phản xạ nhưng mưa S-01 chưa rõ.
+- Nhận xét nhãn: Box và mask instance khớp biên pixel đã xuất. Visibility: bus 98.7%, car 0.2%, person 100.0%, car 45.7%. Giữ xe còn nhìn thấy bên phải trong nhóm che khuất. Lọc xe chỉ còn vài pixel, giữ người trên vạch dù tương phản thấp.
+- Cần cải thiện kịch bản: Giữ vạch zebra, thử mưa 70 và nước đọng 60, cho ô tô tiến chậm sau vạch để tạo tình huống khó.
 
 ## 26. d5f2d73a.png
 
@@ -259,9 +259,9 @@ Kịch bản của lô: xem [SCENARIO.md](../SCENARIO.md). Mỗi ảnh điền 3
 
 ![nhãn d5f2d73a.png](../labels_carla/overlay/d5f2d73a.png)
 
-- Hiện trạng: Bus trên đường kẻ, người gần đầu xe; nền công trình sáng, thiếu mưa. So với S-01, nền công trình sáng hơn nhưng không có mưa; xe bên phải cần phân biệt với vật thể nền.
-- Nhận xét nhãn: Nhãn hiện có: bus 1, car 1, person 1; có 4 instance visibility 0/không có box cần phân biệt vật bị che với bỏ sót khi xem ảnh gốc. Visibility là tỷ lệ nhìn thấy, không phải confidence.
-- Cần cải thiện kịch bản: Làm rõ xe bên phải bằng khoảng cách khỏi nền; thêm vũng nước, mưa và người qua đường.
+- Hiện trạng: Bus lớn ở dưới dầm, người đứng gần vạch vàng, ô tô nhỏ ở xa về bên trái. Ánh sáng công trình chiếm nền, mưa S-01 khó thấy.
+- Nhận xét nhãn: Box và mask instance khớp biên pixel đã xuất. Visibility: bus 98.7%, person 100.0%, car 100.0%. Ô tô gắn nhãn ở xa bên trái dưới công trình. Giữ khi đánh giá phát hiện xa, riêng tập chính có thể lọc theo kích thước box.
+- Cần cải thiện kịch bản: Đặt ô tô phụ gần thêm 5 m, thử một ca đèn pha bật và một ca tắt để kiểm tra khả năng đọc vùng xa.
 
 ## 27. dc597ecd.png
 
@@ -269,9 +269,9 @@ Kịch bản của lô: xem [SCENARIO.md](../SCENARIO.md). Mỗi ảnh điền 3
 
 ![nhãn dc597ecd.png](../labels_carla/overlay/dc597ecd.png)
 
-- Hiện trạng: Cảnh tối, bus sát vùng tối và người phía trước; tương phản thấp. So với S-01, tương phản thấp khiến bus khó tách khỏi nền; nên thử đèn và mưa có kiểm soát.
-- Nhận xét nhãn: Nhãn hiện có: bus 1, person 1; có 12 instance visibility 0/không có box cần phân biệt vật bị che với bỏ sót khi xem ảnh gốc. Visibility là tỷ lệ nhìn thấy, không phải confidence.
-- Cần cải thiện kịch bản: Tăng chiếu sáng cục bộ lên bus/người, thêm phản chiếu mặt đường và một xe phụ dễ phân biệt.
+- Hiện trạng: Mép tường trái che một phần bus, người nằm sát vùng đen ngay trước bus. Đèn chiếu tường làm lệch tương phản; mưa S-01 khó thấy.
+- Nhận xét nhãn: Box và mask instance khớp biên pixel đã xuất. Visibility: bus 79.7%, person 100.0%. Mask bus dừng tại tường che bên trái, người rất tối ngay sát mép tường. Giữ làm ca tương phản thấp.
+- Cần cải thiện kịch bản: Giữ ca tối làm mốc, chụp thêm khi người tiến 1 m vào vùng sáng và khi mưa tăng từ 42 lên 60.
 
 ## 28. e04b23dc.png
 
@@ -279,9 +279,9 @@ Kịch bản của lô: xem [SCENARIO.md](../SCENARIO.md). Mỗi ảnh điền 3
 
 ![nhãn e04b23dc.png](../labels_carla/overlay/e04b23dc.png)
 
-- Hiện trạng: Bus trước tòa nhà sáng; hai người ở hai phía, đường khô. So với S-01, có hai người ở hai phía bus, bổ sung biến thể vị trí người nhưng vẫn khô.
-- Nhận xét nhãn: Nhãn hiện có: bus 1, person 2; có 35 instance visibility 0/không có box cần phân biệt vật bị che với bỏ sót khi xem ảnh gốc. Visibility là tỷ lệ nhìn thấy, không phải confidence.
-- Cần cải thiện kịch bản: Giữ hai người nhưng cho một người bị bus che một phần; thêm mưa và vạch sang đường.
+- Hiện trạng: Một người trước đầu bus, người còn lại ở gần tòa nhà bên phải. Hậu cảnh sáng, mặt đường ít dấu hiệu mưa S-01.
+- Nhận xét nhãn: Box và mask instance khớp biên pixel đã xuất. Visibility: bus 98.0%, person 100.0%, person 99.9%. Hai box người nằm ở hai vị trí khác nhau, một trước đầu bus và một sát nhà bên phải. Giữ cả hai.
+- Cần cải thiện kịch bản: Để người ở nền bắt đầu bước ra chậm hơn 1 giây, giữ người chính đi ngang trước bus.
 
 ## 29. e2d4c819.png
 
@@ -289,9 +289,9 @@ Kịch bản của lô: xem [SCENARIO.md](../SCENARIO.md). Mỗi ảnh điền 3
 
 ![nhãn e2d4c819.png](../labels_carla/overlay/e2d4c819.png)
 
-- Hiện trạng: Bus ngang khung, người trước xe; nền cây/nhà, giao thông thưa. So với S-01, cây và nhà thay đổi nền, song giao thông thưa và người vẫn ở trước bus.
-- Nhận xét nhãn: Nhãn hiện có: bus 1, person 1; có 10 instance visibility 0/không có box cần phân biệt vật bị che với bỏ sót khi xem ảnh gốc. Visibility là tỷ lệ nhìn thấy, không phải confidence.
-- Cần cải thiện kịch bản: Bổ sung xe đang chạy và người ở nhiều khoảng cách; thêm mưa để bối cảnh không chỉ là phố khô.
+- Hiện trạng: Bus ngang khu giao lộ với nền cây và vạch trắng, một người trước bánh phía trái ảnh. Giao thông thưa và mưa S-01 khó thấy.
+- Nhận xét nhãn: Box và mask instance khớp biên pixel đã xuất. Visibility: bus 98.2%, person 100.0%. Mask người nhỏ hơn nhiều so với bus nhưng vẫn đọc được silhouette trên mặt đường sáng. Giữ cả hai.
+- Cần cải thiện kịch bản: Thêm 2 xe nền, lấy hai góc bus 70° và 90° để giảm lặp bố cục ngang.
 
 ## 30. f49a4e3a.png
 
@@ -299,12 +299,16 @@ Kịch bản của lô: xem [SCENARIO.md](../SCENARIO.md). Mỗi ảnh điền 3
 
 ![nhãn f49a4e3a.png](../labels_carla/overlay/f49a4e3a.png)
 
-- Hiện trạng: Bus giữa đường, người phía trước, xe tối ở mép; đèn nền mạnh, mưa không rõ. So với S-01, xe phụ ở mép và đèn nền mạnh hơn; mưa vẫn không hiện rõ.
-- Nhận xét nhãn: Nhãn hiện có: bus 1, car 1, person 1; có 34 instance visibility 0/không có box cần phân biệt vật bị che với bỏ sót khi xem ảnh gốc. Visibility là tỷ lệ nhìn thấy, không phải confidence.
-- Cần cải thiện kịch bản: Giảm chói đèn, tách xe mép khỏi nền và cho người bước trên vạch giữa mưa đêm.
+- Hiện trạng: Điểm sáng rọi tường bên phải, người sát đầu bus, xe phụ chỉ ló một dải dưới gầm ở phía trái. Dấu hiệu mưa S-01 yếu.
+- Nhận xét nhãn: Box và mask instance khớp biên pixel đã xuất. Visibility: bus 98.5%, car 9.4%, person 100.0%. Lọc xe chỉ còn dải dưới gầm có visibility thấp. Giữ bus và người ở vùng sáng phía trước xe.
+- Cần cải thiện kịch bản: Xoay đèn khỏi tường 10°, đưa xe phụ ra ngoài biên hông bus khoảng 1 m và tăng độ ướt mặt đường lên 85.
 
 ## Tổng kết cả lô
+
+- Kiểm tra 30 cặp ảnh và nhãn. Có 30 bus, 32 người và 14 ô tô có box nhìn thấy. Đối chiếu tự động xác nhận box khớp biên mask instance, số pixel hiển thị và mã lớp khớp mask semantic. Kiểm tra này xác nhận tính nhất quán của nhãn xuất từ mô phỏng.
 
 - 3 vấn đề lặp lại nhiều nhất: mưa/đường ướt khó nhận ra; bus thường nằm ngang và chiếm gần hết khung; người thường lộ hoàn toàn, còn cảnh và mật độ xe lặp lại.
 - Tình huống còn thiếu: người vừa ló ra sau bus ở nhiều mức che khuất; nhiều người cùng băng qua; xe con đang tiến đến; mưa lớn, nước bắn, phản chiếu và lóa đèn; góc nhìn gần/xa đa dạng.
 - Đề xuất kịch bản cho lần chạy sau: giữ thông số nền để đối chứng, nhưng kiểm tra hiệu ứng mưa/độ ướt bằng QC ảnh; xuất chuỗi frame trước-trong-sau khi người bị bus che; đa dạng người, xe con, vị trí và góc camera; cân bằng tối/sáng để nhãn còn kiểm chứng được.
+
+- Lần chạy thử tiếp theo: giữ cấu hình S-01 làm mốc, tăng mức mưa từ 42 lên 70 và đặt độ ướt mặt đường 85 cho biến thể mưa nặng. Thử khoảng cách xe buýt 10, 16 và 22 m, lệch 0 hoặc 1,5 m so với tâm làn. Chọn frame người mới ló ra, lộ nửa thân và nhìn thấy toàn thân. Đưa 1–3 ô tô vào vùng camera để kiểm tra mật độ thực sự quan sát được.

@@ -3,7 +3,7 @@
 **Mở 08:00 ngày 01/12/2026 · Đóng 12:00 ngày 02/12/2026.**
 
 ## Chuẩn bị
-- [ ] Fork repo (public), clone, `pip install -r requirements.txt`
+- [x] Fork public đã clone và đã kiểm tra đủ phiên bản thư viện theo `requirements.txt`
 - [x] Đọc `SCENARIO.md`
 
 ## Phần 1 · CARLA (50 điểm)
@@ -13,10 +13,10 @@
 
 ## Phần 2 · Ảnh AI (50 điểm)
 - [x] 20–30 ảnh trong `ai_images/`, đủ 5 nhóm, mỗi nhóm ít nhất 4 ảnh
-- [x] Gán box `person`, `car`, `bus`; có `ai_images/boxes.xml` (nhãn máy đã sửa một phần; cần tiếp tục QC trước khi huấn luyện)
+- [x] Gán và rà box `person`, `car`, `bus`. Kiểm tra `ai_images/boxes.xml` bằng parser của repo
 - [x] `report/ai_images.md`: model, prompt, số ảnh sinh và giữ, lỗi thường gặp, so với CARLA
 
 ## Nộp
-- [x] `git push`, mở repo trên GitHub thấy đủ file
+- [ ] Push bản cập nhật và kiểm tra đủ file trên GitHub
 - [x] Repo **public**, không có token hay thông tin cá nhân
 - [ ] Dán link repo lên LMS trước hạn

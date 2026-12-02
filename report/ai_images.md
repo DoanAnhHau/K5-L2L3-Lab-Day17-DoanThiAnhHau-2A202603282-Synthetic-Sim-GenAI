@@ -1,30 +1,60 @@
 # Báo cáo ảnh sinh bằng AI
 
-## Thiết lập và số lượng
+## Model và chọn ảnh
 
-- Model: `stable-diffusion-v1-5/stable-diffusion-v1-5` (Diffusers), chạy local trên CPU vì máy không có CUDA.
-- Số ảnh sinh: 25; giữ trong `ai_images/`: 25; loại sau khi sinh: 0. Mỗi nhóm G1–G5 có 5 ảnh.
-- Kích thước: 512×320 px; 15 bước suy luận; guidance scale 7.5; seed cố định theo từng ảnh.
-- Prompt theo nhóm: G1 trẻ xuất hiện cạnh xe buýt đỗ trên phố dân cư; G2 phố Hà Nội ban đêm, mưa lớn và người qua đường; G3 ngõ hẹp ban ngày có xe đỗ và người; G4 đường Việt Nam có sương mù/ngược sáng, xe và người bên đường; G5 phố đông giờ cao điểm có xe buýt, ô tô và người đi bộ.
-- Prompt đầy đủ, seed, tham số và SHA-256 từng ảnh nằm trong [`ai_images/provenance.json`](../ai_images/provenance.json).
-- Tổng quan ảnh: [contact sheet](ai_images_contact_sheet.png). Overlay nhãn tự động: [preview box](ai_images_boxes_preview.png).
+- Lô có sẵn gồm 25 ảnh sinh bằng `stabilityai/stable-diffusion-xl-base-1.0` trên Tesla T4. Giữ 4 ảnh và loại 21 ảnh sau khi xem lại nội dung. Lý do loại gồm sai góc nhìn, thiếu đối tượng chính, nhòe mạnh, bố cục có khung ảnh hoặc kịch bản bị lệch.
+- Đợt bổ sung dùng OpenAI ImageGen tích hợp để tạo ảnh dashcam theo từng tình huống. Nhận được 21 ảnh từ 22 lượt yêu cầu, giữ 21 ảnh và loại 0 ảnh đã sinh. Công cụ tích hợp cung cấp tên công cụ và prompt cho đợt này.
+- Tập cuối có **25 ảnh**, gồm G1: 5, G2: 5, G3: 5, G4: 5, G5: 5. Kích thước gốc của ảnh gồm 768×512 px, 1672×941 px.
+- Model, prompt đầy đủ và SHA-256 của từng ảnh được lưu trong [provenance.json](../ai_images/provenance.json). Các ảnh SDXL có thêm seed và tham số được ghi khi sinh.
 
-## Nhãn hộp
+| Nhóm | Thiết kế prompt |
+|---|---|
+| G1 | Cảnh nhìn từ xe trên phố Việt Nam. Trẻ xuất hiện gần đầu hoặc đuôi xe buýt đang đỗ. |
+| G2 | Đêm mưa, mặt đường ướt, người đang băng qua đường và nguồn sáng từ xe hoặc cửa hàng. |
+| G3 | Ngõ hẹp ban ngày, người đi bộ và xe đỗ sát lề. |
+| G4 | Đường trong sương hoặc ngược sáng, có xe và vật thể bên đường. |
+| G5 | Giao thông giờ cao điểm, có xe buýt, ô tô và người đi bộ hoặc người lái xe hai bánh. |
 
-Tạo [`ai_images/boxes.xml`](../ai_images/boxes.xml) theo định dạng CVAT 1.1, gồm 25 ảnh và 110 box sau rà soát: 30 `person`, 72 `car`, 8 `bus`. Box khởi tạo bằng YOLO11n COCO; xe tải được ánh xạ sang `car`. Khi xem overlay theo từng nhóm, đã sửa một số lớp sai, box trùng/nhầm, box nhỏ khó xác nhận, đánh dấu vật thể cắt ở mép ảnh và thêm xe van/xe buýt bị bỏ sót nhìn thấy rõ. Các chỉnh sửa được đánh dấu `source=fixed`; box chưa sửa giữ `source=auto`. XML đã được kiểm tra theo parser CVAT của repo, gồm đủ 25 ảnh, lớp hợp lệ và tọa độ trong biên.
+## Gán nhãn và kiểm tra
 
-Đây là nhãn máy có hiệu chỉnh thủ công một phần, chưa phải bộ nhãn được kiểm duyệt độc lập hoàn toàn. Một số ảnh không có đối tượng mục tiêu nên không có box; không suy diễn thêm người/xe chỉ để đủ lớp. Cần tiếp tục kiểm tra mọi box `source=auto` và vùng khuất trước khi dùng huấn luyện cuối cùng. Overlay rà soát theo nhóm nằm ở `report/ai_review_g1.png` đến `report/ai_review_g5.png`; có thể tiếp tục bằng `python scripts/label_ai.py --resume ai_images/boxes.xml`.
+[boxes.xml](../ai_images/boxes.xml) theo định dạng CVAT 1.1 gồm 148 hộp, trong đó có 92 `person`, 41 `car`, 15 `bus`. Các hộp được rà theo phần vật thể nhìn thấy. Người lái xe hai bánh được gán `person`. Ô tô, van và xe tải được gán `car`. Đánh dấu `occluded` khi vật thể bị che và `truncated` khi bị cắt ở mép ảnh. Loại các vật quá nhỏ hoặc khó xác định, các phần nội thất xe chụp và hình phản chiếu trên đường.
 
-## Quan sát và lỗi thường gặp
+Đã kiểm tra XML bằng parser của repo, đối chiếu tên và kích thước ảnh, lớp, tọa độ và checksum. Dùng `python -X utf8 scripts/label_ai.py --resume ai_images/boxes.xml` để mở lại bộ nhãn trên Windows.
 
-Model tạo đủ 25 ảnh đường phố, nhưng tuân thủ chi tiết prompt không đồng đều. G1 thường tạo xe buýt/xe van mà thiếu trẻ bước ra từ sau xe. G2 thường có đường ướt và ánh đèn đêm nhưng người qua đường ít hoặc không xuất hiện. G3 đôi khi tạo ngõ vắng hoặc thiếu nhiều người và xe đỗ. G4 có sương và đường rừng/đồi, nhưng một số ảnh bị biến thành góc nhìn trong xe hoặc đường trống. G5 thể hiện giao thông đông và xe buýt tốt nhất; vẫn có xe biến dạng, biển hiệu sai và vật thể lặp.
+[Ảnh tổng quan](ai_images_contact_sheet.png) · [Overlay toàn lô](ai_images_boxes_preview.png) · [G1](ai_review_g1.png) · [G2](ai_review_g2.png) · [G3](ai_review_g3.png) · [G4](ai_review_g4.png) · [G5](ai_review_g5.png)
 
-Các lỗi chính là bỏ sót đối tượng trong prompt, hình dáng xe không nhất quán, người quá nhỏ/khó thấy, phối cảnh méo, chi tiết chữ giả và bối cảnh Việt Nam không ổn định. Không nên coi đủ 5 ảnh mỗi nhóm là đồng nghĩa với đủ 5 ảnh đạt cảnh mục tiêu. Giữ nguyên số lượng trong thư mục để đáp ứng quota, nhưng cần duyệt nội dung và thay ảnh không phù hợp trước khi dùng cho huấn luyện.
+## Nhận xét từng ảnh
 
-## So sánh với CARLA
+| Ảnh | Nội dung quan sát |
+|---|---|
+| `g1_02.png` | Trẻ bước về phía xe buýt cạnh ô tô đang che một phần đầu xe. |
+| `g1_06.png` | Trẻ áo vàng ló cạnh đuôi xe xanh gần cổng trường. |
+| `g1_08.png` | Học sinh đeo ba lô bước ngang sát góc sau xe đưa đón. |
+| `g1_09.png` | Trẻ tiến gần đầu xe đỗ, đã lộ toàn thân trên vỉa hè. |
+| `g1_10.png` | Học sinh bị đuôi xe đưa đón màu vàng che một phần khi bước ra trên vỉa hè. |
+| `g2_06.png` | Người mặc áo mưa qua vạch zebra, ánh đèn phản trên đường. |
+| `g2_07.png` | Ô đỏ nổi rõ trong mưa lớn. Người đang bước trên vạch zebra. |
+| `g2_08.png` | Người áo trắng qua đường trước khu chợ, taxi xanh chờ ở bên phải. |
+| `g2_09.png` | Người áo mưa xanh qua vạch zebra cạnh đuôi xe buýt đang dừng. |
+| `g2_10.png` | Người mặc áo mưa cam đi qua vạch zebra trong mưa lớn, ô tô dừng ở xa. |
+| `g3_03.png` | Ngõ hẹp có hàng xe đỗ trái, người và người lái xe hai bánh ở phải. |
+| `g3_06.png` | Hai người đi bộ sát ô tô trắng bên phải, đầu xe chạm mép ảnh. |
+| `g3_07.png` | Ngõ ban ngày, người đi bộ đi sát xe van đỗ. |
+| `g3_08.png` | Đường hẹp, xe hatchback đỏ và người đi bộ giữa dãy nhà. |
+| `g3_09.png` | Người đi bộ gần bên trái, một người xa hơn và xe xanh đỗ bên phải. |
+| `g4_05.png` | Bus đỏ trực diện trong sương, cản gần sát mép dưới. |
+| `g4_06.png` | Bus và người ven đường trong sương dày. |
+| `g4_07.png` | Mặt trời thấp gây ngược sáng, có ô tô và người ở lề. |
+| `g4_08.png` | Xe khách nhỏ và ô tô trên đường đồi trong sương, độ tương phản giảm theo khoảng cách. |
+| `g4_09.png` | Ô tô bạc dừng sát lề, người áo đỏ nhìn rõ hơn nền sương. |
+| `g5_02.png` | Hàng ô tô và nhóm người đi bộ gần vạch qua đường, một bus ở nền. |
+| `g5_06.png` | Giao lộ đông xe buýt, ô tô và người qua đường. |
+| `g5_07.png` | Luồng xe và người giờ tan tầm, một số vật thể che nhau. |
+| `g5_08.png` | Hàng xe dừng hoặc đi chậm gần cầu Rồng, một người bước qua vạch phía trước. |
+| `g5_09.png` | Bus xanh, hàng ô tô, nhiều người lái xe hai bánh và người đi bộ cạnh hồ. |
 
-CARLA cung cấp nhãn semantic/instance đồng bộ và hình học vật thể ổn định hơn. Ảnh AI tạo bối cảnh/ánh sáng nhanh và đa dạng hơn, nhưng không bảo đảm quan hệ không gian quan trọng như người bị xe buýt che rồi bước ra; lỗi sinh ảnh cũng làm detector tạo box sai hoặc bỏ sót. Vì vậy, ảnh AI phù hợp để rà soát/đối chiếu và bổ sung sau khi kiểm duyệt, không thay thế nhãn mô phỏng chính xác.
+## Lỗi thường gặp và so sánh với CARLA
 
-## Ghi chú tái chạy
+Lô SDXL có nhiều khung tập trung vào nội thất, đèn và mặt đường, khiến đối tượng chính dễ mất. Prompt ImageGen bổ sung vị trí cụ thể của trẻ, vị trí vạch sang đường, màu áo và hướng của xe. Trong G1, một số ảnh cho thấy trẻ đã ở cạnh xe nên mức che khuất thấp. Trong G2 và G4, phản chiếu, sương và đèn pha có thể che ranh giới xe. Trong G5, người đứng sát nhau và các xe bị che cần tách thành hộp riêng theo phần nhìn thấy.
 
-Notebook [`notebooks/Day17_generate_AI_images.ipynb`](../notebooks/Day17_generate_AI_images.ipynb) có cấu hình Colab GPU và nhánh CPU. Lệnh local đã chạy là `python scripts/generate_ai_images_cpu.py`; nhãn bước đầu được tạo bằng `python scripts/label_ai_auto.py`. Chạy local cần cài `diffusers`, `transformers`, `accelerate`, `safetensors` và `ultralytics`; notebook tự cài các gói sinh ảnh khi chạy trên Colab.
+CARLA giữ ổn định hình học cảnh và xuất đồng bộ box, mask và visibility, thuận tiện để kiểm tra trường hợp bị che nặng. Ảnh AI bổ sung cảnh phố Việt Nam, ngõ hẹp, cường độ mưa và mật độ giao thông đa dạng. Tập AI chỉ có box 2D gán từ ảnh, do vậy các thử nghiệm về visibility hoặc diễn tiến theo thời gian phù hợp với các chuỗi frame CARLA có dữ liệu mô phỏng.
