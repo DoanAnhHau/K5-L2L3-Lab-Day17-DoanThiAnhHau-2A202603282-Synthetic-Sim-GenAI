@@ -10,7 +10,10 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from simkit.cvat import parse_xml  # noqa: E402
+from simkit.io import configure_cli_output  # noqa: E402
 from simkit.labels import ROAD  # noqa: E402
+
+configure_cli_output()
 
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--resume", type=Path, help="XML đã tải trước đó")
