@@ -27,4 +27,4 @@ CARLA cung cấp nhãn semantic/instance đồng bộ và hình học vật th�
 
 ## Ghi chú tái chạy
 
-Notebook [`notebooks/Day17_generate_AI_images.ipynb`](../notebooks/Day17_generate_AI_images.ipynb) có cấu hình Colab GPU và nhánh CPU. Lệnh local đã chạy là `python scripts/generate_ai_images_cpu.py`; nhãn bước đầu được tạo bằng `python scripts/label_ai_auto.py`. Chạy local cần cài `diffusers`, `transformers`, `accelerate`, `safetensors` và `ultralytics`; notebook tự cài các gói sinh ảnh khi chạy trên Colab.
+Notebook [`notebooks/Day17_generate_AI_images.ipynb`](../notebooks/Day17_generate_AI_images.ipynb) có cấu hình Colab GPU và nhánh CPU. Chạy local cần cài `diffusers`, `transformers`, `accelerate`, `safetensors` và `ultralytics`; notebook tự cài các gói sinh ảnh khi chạy trên Colab.

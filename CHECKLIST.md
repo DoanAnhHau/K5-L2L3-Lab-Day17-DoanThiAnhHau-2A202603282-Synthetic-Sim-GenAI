@@ -3,7 +3,7 @@
 **Mở 08:00 ngày 01/12/2026 · Đóng 12:00 ngày 02/12/2026.**
 
 ## Chuẩn bị
-- [ ] Fork repo (public), clone, `pip install -r requirements.txt`
+- [x] Fork repo (public), clone, `pip install -r requirements.txt`
 - [x] Đọc `SCENARIO.md`
 
 ## Phần 1 · CARLA (50 điểm)
