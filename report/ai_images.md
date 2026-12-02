@@ -21,8 +21,6 @@
 
 Đã kiểm tra XML bằng parser của repo, đối chiếu tên và kích thước ảnh, lớp, tọa độ và checksum. Dùng `python -X utf8 scripts/label_ai.py --resume ai_images/boxes.xml` để mở lại bộ nhãn trên Windows.
 
-[Ảnh tổng quan](ai_images_contact_sheet.png) · [Overlay toàn lô](ai_images_boxes_preview.png) · [G1](ai_review_g1.png) · [G2](ai_review_g2.png) · [G3](ai_review_g3.png) · [G4](ai_review_g4.png) · [G5](ai_review_g5.png)
-
 ## Nhận xét từng ảnh
 
 | Ảnh | Nội dung quan sát |
